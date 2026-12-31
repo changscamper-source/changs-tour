@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chang's Tour 2.2 · 우리 여행 플래너</title><style>
+<title>Chang's Tour 2.2.1 · 우리 여행 플래너</title><style>
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#f5f6f2;color:#203d3c;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
 :root{--green:#126559;--line:#dfe7e2;--tint:#edf5f1;--sub:#607573;--warm:#a64a2b}
 header{background:white;border-bottom:1px solid var(--line)}header>div,main{width:min(1140px,94%);margin:auto}header>div{height:74px}main{padding:24px 0}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-1px}h1 svg{vertical-align:middle;margin-right:5px}h2{font-size:22px;letter-spacing:-.04em}h3{font-size:17px}small,.muted,footer,.hint{font-size:13px;color:var(--sub);font-weight:400}a{color:var(--green);font-weight:600;text-underline-offset:3px}
@@ -86,13 +86,13 @@ form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(145px,1f
 .kac{margin:12px 0 18px;background:#f6faf8;border:1px solid #c4ded4;border-radius:14px;color:#174e46}
 .kac summary{cursor:pointer;padding:16px 18px}.kac summary span{font-weight:750;font-size:17px;margin-right:12px}.kac summary small{font-weight:500}
 .kacInside{padding:0 18px 15px}.kacInside>.spread{margin:2px 0 14px}.kacInside button{padding:10px 14px}
-.kacGrid,.kacAuth{display:grid;gap:10px;grid-template-columns:.75fr 1.3fr 1.3fr 1.25fr 1fr;align-items:end}
+.kacGrid,.kacAuth{display:grid;gap:10px;align-items:end}
 .kacGrid input,.kacGrid select,.kacAuth input{height:44px;margin:5px 0 0;background:white}
 .kacAuth{display:flex;flex-wrap:wrap;align-items:flex-end;margin:15px 0 6px;border-top:1px solid #d5e5de;padding-top:12px}.kacAuth label{flex:1 1 195px}.kacAuth button{min-height:44px}
 #kacRoute{display:block;margin-top:6px;font-size:13px}#kacStatus:not(:empty){border-radius:8px;padding:11px 13px;margin:12px 0 6px;background:#e3f2ea;font-size:14px}
 .kacRow{display:grid;grid-template-columns:1fr 1fr 1.5fr auto;align-items:center;gap:12px;padding:12px 5px;border-bottom:1px solid var(--line)}
 .kacRow small{display:block}.kacRow strong{font-size:14px;font-variant-numeric:tabular-nums}#kacMore{margin-top:12px}
-@media(max-width:840px){.kacGrid{grid-template-columns:repeat(2,minmax(0,1fr))}.kacGrid label:first-child{grid-column:1/-1}.kacInside{padding:0 12px 12px}.kacRow{grid-template-columns:1fr 1fr}.kac summary small{display:block;margin-top:4px}.kacGrid input{padding:7px;font-size:14px}.kacRow strong{font-size:13px}.kacAuth label{flex-basis:100%}.kacAuth #kacFind{flex:1}}
+@media(max-width:840px){.kacInside{padding:0 12px 12px}.kacRow{grid-template-columns:1fr 1fr}.kac summary small{display:block;margin-top:4px}.kacGrid input{padding:7px;font-size:14px}.kacRow strong{font-size:13px}.kacAuth label{flex-basis:100%}.kacAuth #kacFind{flex:1}}
 
 .ctBar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 18px;padding:12px 14px;border:1px solid var(--line);border-radius:15px;background:white}
 #ctStatus{margin-right:auto;max-width:100%;font-size:13px;font-weight:600;color:var(--green)}
@@ -178,8 +178,75 @@ form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(145px,1f
 #fcPer>.tri{grid-template-columns:1fr}
 }
 
+/* Fit native date, time and file controls inside their grid cells, including in iPad Split View. */
+:where(form,.kacGrid,.kacAuth,.routeGrid,.member15,.photoEntry,.stayBasic,.facilityInputs,.connection,.ctBar,.top) > *,
+label, input, select, textarea {
+ min-inline-size:0;
+ max-inline-size:100%;
+}
+input,select,textarea{box-sizing:border-box;margin-inline:0}
+input[type="date"],input[type="time"]{
+ display:block;width:100%;min-width:0;max-width:100%;height:46px;
+ min-inline-size:0;max-inline-size:100%;margin:0;line-height:normal;
+ font-size:16px;text-align:left;color-scheme:light
+}
+input::-webkit-date-and-time-value{margin:0;text-align:left;min-height:1.25em}
+@supports (-webkit-touch-callout:none){
+ input[type="date"],input[type="time"]{-webkit-appearance:none;appearance:none}
+}
+input[type="file"]{display:block;max-width:100%;font-size:14px;text-overflow:ellipsis}
+input[type="file"]::file-selector-button{max-width:100%}
+textarea{resize:vertical}
+#entryForm,.kacGrid{column-gap:16px;row-gap:14px}
+#entryForm{grid-template-columns:repeat(2,minmax(0,1fr))}
+#entryForm[data-entry="bookings"]{grid-template-columns:minmax(0,1fr) minmax(0,1.25fr) minmax(224px,1fr)}
+#entryForm[data-entry="places"],#entryForm[data-entry="expenses"]{grid-template-columns:repeat(4,minmax(0,1fr))}
+#entryForm[data-entry="packing"]{grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) minmax(180px,.65fr)}
+#entryForm[data-entry="notes"] textarea{min-height:104px}
+.entryActions{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.entryActions button{flex:1 1 70px;min-height:46px}
+#entryForm>label>input,#entryForm>label>select,#tripForm>label>input,#tripForm>label>select,
+.kacGrid input,.kacGrid select,.kacAuth input[type="password"]{min-height:46px}
+#entryForm>label,#tripForm>label,.kacGrid label{gap:6px}
+.kacGrid{grid-template-columns:minmax(0,.85fr) repeat(2,minmax(0,1.18fr)) minmax(224px,1.25fr) minmax(0,1fr)}
+.kacGrid input,.kacGrid select{margin:0}
+#entryForm select,#tripForm select,.kacGrid select,.member15 select{padding-block:4px;line-height:normal}
+@media(max-width:1119px){
+ .kacGrid{grid-template-columns:repeat(6,minmax(0,1fr))}
+ .kacGrid label:nth-child(-n+3){grid-column:span 2}
+ .kacGrid label:nth-child(n+4){grid-column:span 3}
+ #entryForm[data-entry="expenses"],#entryForm[data-entry="places"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media(max-width:939px){
+ #entryForm[data-entry="bookings"],#entryForm[data-entry="packing"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #entryForm[data-entry="packing"] .entryActions{grid-column:1/-1}
+}
+@media(max-width:700px){
+ .kacGrid{grid-template-columns:repeat(2,minmax(0,1fr));column-gap:12px}
+ .kacGrid label:nth-child(n){grid-column:auto}
+ .kacGrid label:first-child{grid-column:1/-1}
+ #entryForm{column-gap:12px}
+}
+@media(max-width:570px){
+ #entryForm[data-entry],#tripForm{grid-template-columns:minmax(0,1fr)}
+ .kacGrid label:nth-child(n+4){grid-column:1/-1}
+ .member15{column-gap:6px;grid-template-columns:minmax(0,1fr) minmax(80px,.78fr) auto}
+ .photoEntry>div{min-width:0}
+ .photoEntry{grid-template-columns:auto minmax(0,1fr)}
+ .photoEntry input[type="file"]{padding:5px}
+}
+@media(max-width:380px){
+ .kacGrid,.stayBasic{grid-template-columns:minmax(0,1fr)}
+ .durationGroup .duo{gap:8px}
+ .connection .row input{flex:1 1 180px}
+}
+@media(pointer:coarse),(max-width:840px){
+ #content input:not([type="checkbox"]):not([type="radio"]):not([type="file"]),
+ #content label select,#content textarea,#tripForm input:not([type="file"]),#tripForm select,#tripForm textarea{font-size:16px}
+ .member15 input,.member15 select,.rate input{min-height:44px}
+}
 </style></head>
-<body><header><div><h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#136458"/><path d="M5 17 26 6 18 27 14 19 23 9 12 17Z" fill="#fff4d5"/></svg> Chang's Tour <small class="ver">2.2</small></h1><button onclick="openTrip()">＋ 여행 만들기</button></div></header>
+<body><header><div><h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#136458"/><path d="M5 17 26 6 18 27 14 19 23 9 12 17Z" fill="#fff4d5"/></svg> Chang's Tour <small class="ver">2.2.1</small></h1><button onclick="openTrip()">＋ 여행 만들기</button></div></header>
 <div id="status" role="alert"></div>
 <main><div class="spread top"><select id="tripSelect" aria-label="여행 선택" onchange="selectTrip(this.value)"></select><div class="row"><button class="quiet" onclick="backup()">백업 저장 ↓</button><button class="quiet" onclick="$('importFile').click()">가져오기 ↑</button><input type="file" id="importFile" accept=".json" hidden onchange="restore(this)"></div></div>
 <div class="ctBar"><span id="ctStatus" role="status"></span><button class="quiet" id="ctRefresh" onclick="ctSoon(db.current,1)" hidden>동기화</button><button id="ctResolve" onclick="window.ctResolve()" hidden>충돌 해결</button><button id="ctJoin" class="secondary" onclick="window.ctJoin()">코드로 참여</button><button id="ctLaunch" onclick="window.ctLaunch()">공동 편집</button></div>
@@ -198,7 +265,7 @@ form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(145px,1f
 <g transform="translate(424,42) rotate(-14)" fill="#164f4e"><path d="m-29-2 4-8 4 1 5 6 13-1-8-15 6 1 14 14 17 1q8 3 0 6L9 4-5 18l-6 1 8-15-13-1-6 6-4 1Z"/><path d="M-43 0Q-110-9-210 20" fill="none" stroke="#fff6dd" stroke-width="1.5" stroke-dasharray="5 6"/></g></svg>
 <div id="intro"></div></div>
 <div class="cards" id="stats"></div><nav id="nav" aria-label="여행 메뉴"></nav><section id="content"></section>
-<footer>Chang's Tour 2.2 · Google Maps 사용 시 <a href="https://www.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google 지도 이용약관</a>과 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>이 적용됩니다. 검색어와 경로 조회에 필요한 위치가 Google로 전송됩니다.<br>이 브라우저에 자동 저장됩니다. 기기나 파일 경로를 변경하기 전 백업 파일을 저장하세요. 여권번호나 카드번호는 입력하지 마세요. 백업에는 모든 여행이 포함됩니다. 공동 편집을 시작한 여행만 승인된 일행과 공유합니다.</footer></main>
+<footer>Chang's Tour 2.2.1 · Google Maps 사용 시 <a href="https://www.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google 지도 이용약관</a>과 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>이 적용됩니다. 검색어와 경로 조회에 필요한 위치가 Google로 전송됩니다.<br>이 브라우저에 자동 저장됩니다. 기기나 파일 경로를 변경하기 전 백업 파일을 저장하세요. 여권번호나 카드번호는 입력하지 마세요. 백업에는 모든 여행이 포함됩니다. 공동 편집을 시작한 여행만 승인된 일행과 공유합니다.</footer></main>
 <dialog id="ctModal" aria-labelledby="ctTitle"><div class="spread"><h2 id="ctTitle">공동 편집</h2><button class="quiet" onclick="$('ctModal').close()">닫기 ✕</button></div><div id="ctBody"></div><p id="ctError" role="status"></p></dialog>
 <dialog id="tripDialog"><div class="spread"><h2 id="dialogTitle"></h2><button class="quiet" onclick="$('tripDialog').close()">닫기 ✕</button></div><form id="tripForm"></form></dialog>
 <script>/* MIT License
@@ -239,7 +306,7 @@ Resources:`;for(let t of c){if(!t||typeof t!=`string`)throw Error(`@supabase/aut
 
 
 const $=id=>document.getElementById(id), uid=()=>Date.now().toString(36)+Math.random().toString(36).slice(2,9), esc=x=>String(x??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c])), money=x=>Number(x||0).toLocaleString('ko-KR')+'원';
-const blank=()=>({members:[],schedule:[],bookings:[],places:[],expenses:[],packing:[],notes:[]});let db;try{db=JSON.parse(localStorage.getItem('tripTogetherV1'))||{trips:[],current:''}}catch{db={trips:[],current:''}}let tab='schedule',editId=null;const fields={schedule:[['date','날짜','date'],['time','시간','time'],['title','일정','text'],['detail','장소 / 메모','text']],bookings:[['type','종류','select','항공권|배편|숙소|교통|식당|기타'],['title','예약명','text'],['date','이용일','date'],['detail','예약번호 / 정보','text'],['status','상태','select','예정|예약 완료|취소']],places:[['type','분류','select','관광지|맛집|카페|쇼핑|기타'],['title','장소명','text'],['detail','주소 / 메모','text']],expenses:[['date','날짜','date'],['title','지출 내용','text'],['amount','금액 (원화 환산)','number'],['payer','결제자','member'],['split','분담 대상','members']],members:[['title','이름','text'],['age','연령 구분','select','성인|소아|유아'],['detail','역할 / 메모','text']],packing:[['title','준비물','text'],['detail','담당자 / 메모','text']],notes:[['date','날짜','date'],['title','제목','text'],['detail','여행 기록','textarea'],['photo','사진','file']]};const current=()=>db.trips.find(t=>t.id===db.current);function field([k,label,type,opts],v='',trip){let x=esc(v);if(type==='budget')return `<label>${label}<input type="text" name="budget" id="tripBudget" inputmode="numeric" autocomplete="off" placeholder="예) 1,000,000" value="${esc(budgetDisplay(v))}" onbeforeinput="editTripBudget(this,event)" oninput="if(!event.isComposing)formatTripBudget(this)" oncompositionend="formatTripBudget(this)"></label>`;if(type==='select')return `<label>${label}<select name="${k}">${opts.split('|').map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;if(type==='member')return `<label>${label}<select name="${k}" required><option value="">선택</option>${trip.members.map(m=>`<option value="${esc(m.id)}" ${m.id===v?'selected':''}>${esc(m.title)}</option>`).join('')}</select></label>`;if(type==='members')return `<label>${label} (복수 선택)<select name="${k}" multiple required size="3">${trip.members.map(m=>`<option value="${esc(m.id)}" ${(Array.isArray(v)?v:trip.members.map(m=>m.id)).includes(m.id)?'selected':''}>${esc(m.title)}</option>`).join('')}</select></label>`;if(type==='textarea')return `<label>${label}<textarea name="${k}">${x}</textarea></label>`;if(type==='file')return `<label>${label} (최대 1MB)<input name="${k}" type="file" accept="image/*"></label>`;return `<label>${label}<input name="${k}" type="${type}" value="${x}" ${k==='title'||k==='amount'?'required':''} ${type==='number'?'min="0" step="1"':''}></label>`}
+const blank=()=>({members:[],schedule:[],bookings:[],places:[],expenses:[],packing:[],notes:[]});let db;try{db=JSON.parse(localStorage.getItem('tripTogetherV1'))||{trips:[],current:''}}catch{db={trips:[],current:''}}let tab='schedule',editId=null;const fields={schedule:[['date','날짜','date'],['time','시간','time'],['title','일정','text'],['detail','장소 / 메모','text']],bookings:[['type','종류','select','항공권|배편|숙소|교통|식당|기타'],['title','예약명','text'],['date','이용일','date'],['detail','예약번호 / 정보','text'],['status','상태','select','예정|예약 완료|취소']],places:[['type','분류','select','관광지|맛집|카페|쇼핑|기타'],['title','장소명','text'],['detail','주소 / 메모','text']],expenses:[['date','날짜','date'],['title','지출 내용','text'],['amount','금액 (원화 환산)','number'],['payer','결제자','member'],['split','분담 대상','members']],members:[['title','이름','text'],['age','연령 구분','select','성인|소아|유아'],['detail','역할 / 메모','text']],packing:[['title','준비물','text'],['detail','담당자 / 메모','text']],notes:[['date','날짜','date'],['title','제목','text'],['detail','여행 기록','textarea'],['photo','사진','file']]};const current=()=>db.trips.find(t=>t.id===db.current);function field([k,label,type,opts],v='',trip){let x=esc(v);if(type==='budget')return `<label>${label}<input type="text" name="budget" id="tripBudget" inputmode="numeric" autocomplete="off" placeholder="예) 1,000,000" value="${esc(budgetDisplay(v))}" onbeforeinput="editTripBudget(this,event)" oninput="if(!event.isComposing)formatTripBudget(this)" oncompositionend="formatTripBudget(this)"></label>`;if(type==='select')return `<label>${label}<select name="${k}">${opts.split('|').map(o=>`<option ${o===v?'selected':''}>${esc(o)}</option>`).join('')}</select></label>`;if(type==='member')return `<label>${label}<select name="${k}" required><option value="">선택</option>${trip.members.map(m=>`<option value="${esc(m.id)}" ${m.id===v?'selected':''}>${esc(m.title)}</option>`).join('')}</select></label>`;if(type==='members')return `<label>${label} (복수 선택)<select name="${k}" multiple required size="3">${trip.members.map(m=>`<option value="${esc(m.id)}" ${(Array.isArray(v)?v:trip.members.map(m=>m.id)).includes(m.id)?'selected':''}>${esc(m.title)}</option>`).join('')}</select></label>`;if(type==='textarea')return `<label class="full">${label}<textarea name="${k}">${x}</textarea></label>`;if(type==='file')return `<label>${label} (최대 1MB)<input name="${k}" type="file" accept="image/*"></label>`;return `<label>${label}<input name="${k}" type="${type}" value="${x}" ${k==='title'||k==='amount'?'required':''} ${type==='number'?'min="0" step="1"':''}></label>`}
 
 const ages=['성인','소아','유아'],tabs={schedule:'일정 · 지도',plan:'예산 비교',members:'구성원',bookings:'예약',places:'관광 · 맛집',expenses:'경비 정산',packing:'준비물',notes:'여행 기록'};
 let day=null,liveMap=null;
@@ -524,10 +591,10 @@ function renderExpenses(t){
  $('content').innerHTML=`<div class="heading spread"><div><h2>경비 정산</h2><p class="muted">성인만 분담합니다. 결제자와 분담 대상이 정해진 경비로 송금액을 계산합니다.</p></div><b>전체 ${money(rows.reduce((s,e)=>s+Number(e.amount),0))}</b></div>
  ${settlement({members:people,expenses:target})}
  ${pending.length?`<p class="notice warn">정산 대기 ${pending.length}건 · ${money(pending.reduce((s,e)=>s+Number(e.amount),0))}　결제자 또는 분담 대상을 확인해 주세요.</p>`:''}
- ${people.length?`<form id="entryForm">${fields.expenses.slice(0,3).map(a=>field(a,x[a[0]],t)).join('')}
+ ${people.length?`<form id="entryForm" data-entry="${tab}">${fields.expenses.slice(0,3).map(a=>field(a,x[a[0]],t)).join('')}
  <label>결제자<select name="payer" required>${options(x.payer)}</select></label>
  <div class="full"><div class="spread"><b>분담 대상 · 성인</b><button type="button" class="quiet" id="allPay">전체 선택</button></div><div class="payOptions">${people.map(m=>`<label><input type="checkbox" name="split" value="${m.id}" ${chosen.includes(m.id)?'checked':''}>${esc(m.title)}</label>`).join('')}</div></div>
- <button type="button" data-commit>${item?'수정 저장':'추가'}</button>${item?'<button class="secondary" type="button" onclick="editId=null;renderTab()">취소</button>':''}</form>`:'<div class="notice">성인을 등록하면 정산할 수 있습니다. <button onclick="go(\'members\')">구성원으로 이동</button></div>'}
+ <div class="entryActions"><button type="button" data-commit>${item?'수정 저장':'추가'}</button>${item?'<button class="secondary" type="button" onclick="editId=null;renderTab()">취소</button>':''}</div></form>`:'<div class="notice">성인을 등록하면 정산할 수 있습니다. <button onclick="go(\'members\')">구성원으로 이동</button></div>'}
  ${rows.map(e=>{
  const group=participants(t,e);
  return `<article class="bill15"><div class="spread"><strong>${esc(e.title)} · ${money(e.amount)}</strong>
@@ -576,7 +643,7 @@ async function linkThumbnail(link,signal){
  if(!src)throw Error();
  return read(await fetch(safe(new URL(src,res.url).href),opt))
 }
-function regular(){const t=current(),item=t[tab].find(x=>x.id===editId)||{};let rows=[...t[tab]];if(['schedule','expenses','notes','bookings'].includes(tab))rows.sort((a,b)=>((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')));let member=id=>t.members.find(m=>m.id===id)?.title||'삭제된 구성원';$('content').innerHTML=`<h2>${tabs[tab]}</h2>${tab==='expenses'?`<p class="muted">원화 환산 금액으로 입력하세요. 구성원을 먼저 등록하면 선택한 인원에게 균등 분담합니다.</p>${settlement(t)}`:''}<form id="entryForm">${fields[tab].map(a=>field(a,item[a[0]],t)).join('')}<button type="button" data-commit>${editId?'수정 저장':'추가'}</button>${editId?'<button type="button" class="secondary" onclick="editId=null;renderTab()">취소</button>':''}</form>${rows.length?rows.map(x=>`<article><div class="row spread"><strong>${tab==='packing'?`<input type="checkbox" style="width:auto" ${x.done?'checked':''} onchange="toggle('${esc(x.id)}')"> `:''}${esc(x.title)}</strong><div class="row"><button class="secondary" onclick="edit('${esc(x.id)}')">수정</button><button class="danger" onclick="removeItem('${esc(x.id)}')">삭제</button></div></div><p class="muted">${[x.date,x.time,x.type,x.status,tab==='members'?(x.age||'성인'):''].filter(Boolean).map(esc).join(' · ')}</p>${x.detail?`<p>${esc(x.detail)}</p>`:''}${tab==='places'?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.title+' '+(x.detail||'')+' '+(t.destination||''))}">지도에서 검색 ↗</a>`:''}${tab==='expenses'?`<p>${money(x.amount)} · 결제: ${esc(member(x.payer))} · 분담: ${(x.split||[]).map(id=>esc(member(id))).join(', ')}</p>`:''}${tab==='notes'&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(x.photo||'')?`<img class="photo" src="${esc(x.photo)}" alt="여행 사진">`:''}</article>`).join(''):'<p class="muted">아직 등록된 항목이 없습니다.</p>'}`;const f=$('entryForm');bindLocalAction(f,async fd=>{const originalTab=tab, originalEdit=editId;let d=Object.fromEntries(fd);if(tab==='expenses'){d.split=fd.getAll('split');if(!d.split.length||!d.payer)return alert('결제자와 분담 대상을 선택하세요.')}if(tab==='notes'){let file=fd.get('photo');delete d.photo;if(file?.size){if(file.size>1048576||!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))return alert('1MB 이하 JPG, PNG, WebP, GIF 사진을 선택하세요.');d.photo=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}}if(originalEdit)Object.assign(item,d);else t[originalTab].push({...d,id:uid()});editId=null;save();render()})}
+function regular(){const t=current(),item=t[tab].find(x=>x.id===editId)||{};let rows=[...t[tab]];if(['schedule','expenses','notes','bookings'].includes(tab))rows.sort((a,b)=>((a.date||'')+(a.time||'')).localeCompare((b.date||'')+(b.time||'')));let member=id=>t.members.find(m=>m.id===id)?.title||'삭제된 구성원';$('content').innerHTML=`<h2>${tabs[tab]}</h2>${tab==='expenses'?`<p class="muted">원화 환산 금액으로 입력하세요. 구성원을 먼저 등록하면 선택한 인원에게 균등 분담합니다.</p>${settlement(t)}`:''}<form id="entryForm" data-entry="${tab}">${fields[tab].map(a=>field(a,item[a[0]],t)).join('')}<div class="entryActions"><button type="button" data-commit>${editId?'수정 저장':'추가'}</button>${editId?'<button type="button" class="secondary" onclick="editId=null;renderTab()">취소</button>':''}</div></form>${rows.length?rows.map(x=>`<article><div class="row spread"><strong>${tab==='packing'?`<input type="checkbox" style="width:auto" ${x.done?'checked':''} onchange="toggle('${esc(x.id)}')"> `:''}${esc(x.title)}</strong><div class="row"><button class="secondary" onclick="edit('${esc(x.id)}')">수정</button><button class="danger" onclick="removeItem('${esc(x.id)}')">삭제</button></div></div><p class="muted">${[x.date,x.time,x.type,x.status,tab==='members'?(x.age||'성인'):''].filter(Boolean).map(esc).join(' · ')}</p>${x.detail?`<p>${esc(x.detail)}</p>`:''}${tab==='places'?`<a target="_blank" rel="noopener" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(x.title+' '+(x.detail||'')+' '+(t.destination||''))}">지도에서 검색 ↗</a>`:''}${tab==='expenses'?`<p>${money(x.amount)} · 결제: ${esc(member(x.payer))} · 분담: ${(x.split||[]).map(id=>esc(member(id))).join(', ')}</p>`:''}${tab==='notes'&&/^data:image\/(jpeg|png|webp|gif);base64,/.test(x.photo||'')?`<img class="photo" src="${esc(x.photo)}" alt="여행 사진">`:''}</article>`).join(''):'<p class="muted">아직 등록된 항목이 없습니다.</p>'}`;const f=$('entryForm');bindLocalAction(f,async fd=>{const originalTab=tab, originalEdit=editId;let d=Object.fromEntries(fd);if(tab==='expenses'){d.split=fd.getAll('split');if(!d.split.length||!d.payer)return alert('결제자와 분담 대상을 선택하세요.')}if(tab==='notes'){let file=fd.get('photo');delete d.photo;if(file?.size){if(file.size>1048576||!['image/jpeg','image/png','image/webp','image/gif'].includes(file.type))return alert('1MB 이하 JPG, PNG, WebP, GIF 사진을 선택하세요.');d.photo=await new Promise((res,rej)=>{let r=new FileReader();r.onload=()=>res(r.result);r.onerror=rej;r.readAsDataURL(file)})}}if(originalEdit)Object.assign(item,d);else t[originalTab].push({...d,id:uid()});editId=null;save();render()})}
 function settlement(t){let net=Object.fromEntries(t.members.map(m=>[m.id,0]));for(let e of t.expenses){let n=Number(e.amount),s=e.split||[];if(e.payer in net)net[e.payer]+=n;if(s.length){let base=Math.floor(n/s.length),rem=n%s.length;s.forEach((id,i)=>{if(id in net)net[id]-=base+(i<rem?1:0)})}}let debt=t.members.filter(m=>net[m.id]<0).map(m=>({name:m.title,n:-net[m.id]})),credit=t.members.filter(m=>net[m.id]>0).map(m=>({name:m.title,n:net[m.id]})),lines=[];let i=0,j=0;while(i<debt.length&&j<credit.length){let n=Math.min(debt[i].n,credit[j].n);lines.push(`${esc(debt[i].name)} → ${esc(credit[j].name)}: ${money(n)}`);debt[i].n-=n;credit[j].n-=n;if(!debt[i].n)i++;if(!credit[j].n)j++}return `<div class="card"><h3>정산 제안</h3>${lines.length?lines.map(x=>`<p>${x}</p>`).join(''):'<p>정산할 차액이 없습니다.</p>'}</div>`}function edit(id){editId=id;renderTab();$('entryForm').scrollIntoView({behavior:'smooth'})}function toggle(id){let x=current().packing.find(x=>x.id===id);x.done=!x.done;save();render()}function removeItem(id){let t=current();if(tab==='members'&&t.expenses.some(e=>e.payer===id||(!linked(e)&&participants(t,e).includes(id))))return alert('이 구성원이 포함된 경비 내역을 먼저 수정하세요.');if(confirm('이 항목을 삭제할까요?')){t[tab]=t[tab].filter(x=>x.id!==id);if(tab==='members'){for(const e of t.expenses)e.split=e.split.filter(v=>v!==id);syncChoice(t)}editId=null;save();render()}}function backup(){let a=document.createElement('a');a.href=URL.createObjectURL(new Blob([JSON.stringify(db,null,2)],{type:'application/json'}));a.download='changs-tour-backup.json';a.click();setTimeout(()=>URL.revokeObjectURL(a.href),1000)}
 const stayTypes=['호텔','에어비앤비','기타'];
 const rooms=['침실','욕실','화장실','침대'];
@@ -2269,7 +2336,7 @@ async function openMap(el,pts,stops){
  })
  }catch{fail()}
 }
-// Chang's Tour 2.2 — the only client configuration is a project ref and a publishable key.
+// Chang's Tour 2.2.1 — the only client configuration is a project ref and a publishable key.
 const ctRef='jgmvxjftolojdpxzbgzk',ctKey='sb_publishable_5nwJBGbFtdFiAQODeUjB0Q_bhaPTS1f';
 const ctBucket='changs2_'+ctRef;
 let ctLinks={},ctPending='',ctApi,ctSession,ctRealtime=false,ctInvite='',ctAdminRoom='',ctWaitTimer,ctDirtyForm=false;
