@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chang's Tour 2.1 · 우리 여행 플래너</title><style>
+<title>Chang's Tour 2.2 · 우리 여행 플래너</title><style>
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#f5f6f2;color:#203d3c;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
 :root{--green:#126559;--line:#dfe7e2;--tint:#edf5f1;--sub:#607573;--warm:#a64a2b}
 header{background:white;border-bottom:1px solid var(--line)}header>div,main{width:min(1140px,94%);margin:auto}header>div{height:74px}main{padding:24px 0}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-1px}h1 svg{vertical-align:middle;margin-right:5px}h2{font-size:22px;letter-spacing:-.04em}h3{font-size:17px}small,.muted,footer,.hint{font-size:13px;color:var(--sub);font-weight:400}a{color:var(--green);font-weight:600;text-underline-offset:3px}
@@ -122,8 +122,64 @@ form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(145px,1f
 .linkedPins button{padding:4px 10px;font-size:13px}
 .stayPlane .stayMarker{position:absolute}
 #stayCanvas .stayMarker{min-width:32px;box-sizing:border-box}
+
+#fcBox{border:1px solid var(--line);border-radius:15px;margin:0 0 19px;background:#fff;overflow:hidden;scroll-margin-top:12px}
+#fcBox button,#fcJump{font-size:13px;padding:8px 11px}
+#fcJump{margin-top:8px}
+.fcTop{padding:15px 17px;gap:10px}
+.fcTop h3{display:flex;align-items:center;gap:9px}
+#fcTools{gap:8px}
+.fcFilters{display:flex;align-items:center;padding:3px;background:#edf3ef;border-radius:10px;gap:1px}
+#fcBox .fcFilters button{color:#547069;background:transparent;font-size:13px;padding:6px 11px}
+#fcBox .fcFilters button[aria-pressed=true]{background:#fff;color:#11584e;box-shadow:0 1px 3px #17392a20;border-radius:8px}
+#fcSort{font-size:13px;width:auto;min-height:37px;padding:6px 10px}
+.fcTotals{background:#11574e;color:white;display:grid;grid-template-columns:1fr 1fr 1fr;padding:16px 4px;margin:0 15px;border-radius:12px;gap:0}
+.fcTotals>div{padding:0 16px}
+.fcTotals>div+div{border-left:1px solid #ffffff38}
+.fcTotals b,.fcTotals strong{font-size:16px;display:block;font-variant-numeric:tabular-nums}
+.fcTotals strong{color:#ffe4a6}
+.fcTotals small{color:#cde9e1;display:block;margin-bottom:3px}
+.fcHelp{display:block;margin:10px 17px 14px}
+.fcItem{padding:15px 17px;display:grid;grid-template-columns:minmax(130px,1fr) minmax(180px,1.55fr) minmax(110px,1fr) auto;align-items:center;gap:10px 14px;border-top:1px solid var(--line);font-variant-numeric:tabular-nums}
+.fcItem.fcActive{background:#f2f9f4;box-shadow:inset 4px 0 var(--green)}
+.fcFlight .row{gap:6px}
+.fcItem small,.fcRecap small{display:block;margin-top:4px}
+.fcTag{font-size:12px;font-weight:700;border-radius:6px;padding:3px 7px;background:#e5f1ec;color:#225e51}
+.fcMark{font-size:12px;font-weight:bold;color:var(--green)}
+.fcCost{text-align:right}
+.fcCost b{color:var(--green);display:block;font-size:16px}
+.fcButtons,.fcBottom{display:flex;justify-content:flex-end;gap:4px;flex-wrap:wrap}
+.fcMemo,.fcBottom{grid-column:1/-1}
+.fcMemo{font-size:14px;white-space:pre-wrap;color:var(--sub)}
+#fcBox .fcButtons .fcDelete{color:#9e5136}
+#fcBox .fcButtons .quiet{padding:8px}
+.fcRecap{background:var(--tint);padding:12px 15px;color:var(--green);border-radius:12px}
+.fcRecap output{font-size:18px;font-weight:bold}
+#fcPer>.tri{margin-bottom:12px}
+.fcEmpty{background:#f8faf8;color:var(--sub);font-size:14px;padding:17px;display:flex;align-items:center;justify-content:center;gap:14px;flex-wrap:wrap;text-align:center}
+#fcMsg:not(:empty){padding:10px 16px;font-size:13px;background:#f9f6ed;color:#705525}
+#fcRows{max-height:590px;overflow:auto}
+@media(max-width:950px){
+.fcItem{grid-template-columns:1fr 1.3fr 1fr}.fcButtons{grid-column:1/-1;justify-content:flex-end}
+.fcTotals>div{padding:0 11px}
+}
+@media(max-width:620px){
+.fcTop,.fcItem{padding:13px}.fcItem{grid-template-columns:1fr auto;gap:7px}
+.fcWhen{grid-column:1/-1;grid-row:2}.fcCost{grid-column:2;grid-row:1}.fcButtons{justify-content:flex-start;gap:2px}
+.fcButtons button:last-child{margin-left:auto}
+.fcTotals{margin:0 10px;grid-template-columns:1fr 1fr;gap:9px 0;padding:12px 0}
+.fcTotals>div:last-child{grid-column:1/-1;border:0;border-top:1px solid #ffffff38;padding-top:9px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.fcTotals b{font-size:14px}.fcHelp{margin:10px 12px}
+#fcBox .fcFilters button{padding:6px 8px;font-size:12px}
+#fcSort{font-size:12px;padding:7px 4px}
+#fcTools{width:100%;justify-content:space-between;gap:4px}
+#fcBox .fcButtons button{font-size:12px;padding:8px}
+.fcCost b{font-size:14px}.fcFlight small,.fcWhen small{font-size:12px}
+#fcPer>.tri{grid-template-columns:1fr}
+}
+
 </style></head>
-<body><header><div><h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#136458"/><path d="M5 17 26 6 18 27 14 19 23 9 12 17Z" fill="#fff4d5"/></svg> Chang's Tour <small class="ver">2.1</small></h1><button onclick="openTrip()">＋ 여행 만들기</button></div></header>
+<body><header><div><h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#136458"/><path d="M5 17 26 6 18 27 14 19 23 9 12 17Z" fill="#fff4d5"/></svg> Chang's Tour <small class="ver">2.2</small></h1><button onclick="openTrip()">＋ 여행 만들기</button></div></header>
 <div id="status" role="alert"></div>
 <main><div class="spread top"><select id="tripSelect" aria-label="여행 선택" onchange="selectTrip(this.value)"></select><div class="row"><button class="quiet" onclick="backup()">백업 저장 ↓</button><button class="quiet" onclick="$('importFile').click()">가져오기 ↑</button><input type="file" id="importFile" accept=".json" hidden onchange="restore(this)"></div></div>
 <div class="ctBar"><span id="ctStatus" role="status"></span><button class="quiet" id="ctRefresh" onclick="ctSoon(db.current,1)" hidden>동기화</button><button id="ctResolve" onclick="window.ctResolve()" hidden>충돌 해결</button><button id="ctJoin" class="secondary" onclick="window.ctJoin()">코드로 참여</button><button id="ctLaunch" onclick="window.ctLaunch()">공동 편집</button></div>
@@ -142,7 +198,7 @@ form{display:grid;gap:12px;grid-template-columns:repeat(auto-fit,minmax(145px,1f
 <g transform="translate(424,42) rotate(-14)" fill="#164f4e"><path d="m-29-2 4-8 4 1 5 6 13-1-8-15 6 1 14 14 17 1q8 3 0 6L9 4-5 18l-6 1 8-15-13-1-6 6-4 1Z"/><path d="M-43 0Q-110-9-210 20" fill="none" stroke="#fff6dd" stroke-width="1.5" stroke-dasharray="5 6"/></g></svg>
 <div id="intro"></div></div>
 <div class="cards" id="stats"></div><nav id="nav" aria-label="여행 메뉴"></nav><section id="content"></section>
-<footer>Chang's Tour 2.1 · Google Maps 사용 시 <a href="https://www.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google 지도 이용약관</a>과 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>이 적용됩니다. 검색어와 경로 조회에 필요한 위치가 Google로 전송됩니다.<br>이 브라우저에 자동 저장됩니다. 기기나 파일 경로를 변경하기 전 백업 파일을 저장하세요. 여권번호나 카드번호는 입력하지 마세요. 백업에는 모든 여행이 포함됩니다. 공동 편집을 시작한 여행만 승인된 일행과 공유합니다.</footer></main>
+<footer>Chang's Tour 2.2 · Google Maps 사용 시 <a href="https://www.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google 지도 이용약관</a>과 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>이 적용됩니다. 검색어와 경로 조회에 필요한 위치가 Google로 전송됩니다.<br>이 브라우저에 자동 저장됩니다. 기기나 파일 경로를 변경하기 전 백업 파일을 저장하세요. 여권번호나 카드번호는 입력하지 마세요. 백업에는 모든 여행이 포함됩니다. 공동 편집을 시작한 여행만 승인된 일행과 공유합니다.</footer></main>
 <dialog id="ctModal" aria-labelledby="ctTitle"><div class="spread"><h2 id="ctTitle">공동 편집</h2><button class="quiet" onclick="$('ctModal').close()">닫기 ✕</button></div><div id="ctBody"></div><p id="ctError" role="status"></p></dialog>
 <dialog id="tripDialog"><div class="spread"><h2 id="dialogTitle"></h2><button class="quiet" onclick="$('tripDialog').close()">닫기 ✕</button></div><form id="tripForm"></form></dialog>
 <script>/* MIT License
@@ -346,7 +402,7 @@ function valid(d){
  const id=x=>obj(x)&&Object.entries(x).every(([k,v])=>['string','boolean','number'].includes(typeof v)||['members','schedule','bookings','places','expenses','packing','notes','plan','split','stays'].includes(k))&&typeof x.id==='string'&&/^[a-z0-9]+$/.test(x.id)&&typeof x.title==='string';
  const scalar=o=>obj(o)&&Object.entries(o).every(([k,v])=>/^[a-zA-Z0-9]+$/.test(k)&&['number','string','boolean'].includes(typeof v));
  const dateOK=x=>!x||(typeof x==='string'&&/^\d{4}-\d\d-\d\d$/.test(x)&&Number.isFinite(Date.parse(x)));
- return Array.isArray(d?.trips)&&d.trips.every(t=>id(t)&&validLodgings(t.stays)&&dateOK(t.start)&&dateOK(t.end)&&(t.plan===undefined||scalar(t.plan))&&
+ return Array.isArray(d?.trips)&&d.trips.every(t=>id(t)&&validLodgings(t.stays)&&Array.isArray(t.schedule)&&fcValid(t)&&dateOK(t.start)&&dateOK(t.end)&&(t.plan===undefined||scalar(t.plan))&&
  Object.keys(blank()).every(k=>Array.isArray(t[k])&&t[k].every(x=>id(x)&&(!x.age||ages.includes(x.age))&&dateOK(x.date)&&(!x.time||typeof x.time==='string')&&
  (k!=='expenses'||(Array.isArray(x.split)&&x.split.every(v=>t.members.some(m=>m.id===v))&&(x.payer===''||t.members.some(m=>m.id===x.payer))&&Number.isSafeInteger(+x.amount)&&+x.amount>=0)))))
 }
@@ -1019,6 +1075,173 @@ function kacCode(s){
  const list=Object.keys(kacAirports).filter(k=>kacAirports[k].split(' ').some(p=>p===key)||kacAirports[k]===key||key===k+' · '+kacAirports[k]);
  return list.length===1?list[0]:''
 }
+// Store one JSON string per quote inside plan so 2.1 backups and synced clients retain it.
+// Stable keys let simultaneous saves of the same service coalesce.
+const fcLegs=['out','back'],fcLabel=leg=>leg==='out'?'가는 편':'오는 편';
+const fcKey=r=>'flightOption'+Array.from(new TextEncoder().encode([r.date,r.dep,r.arr,r.num.toUpperCase().replace(/\s+/g,'')].join('|')),v=>v.toString(16).padStart(2,'0')).join('');
+const fcChosen=leg=>'flightChoice'+leg;
+const fcFields=['total','adult','child','baby','extra'];
+const fcFareOk=n=>n===''||Number.isSafeInteger(n)&&n>=0&&n<=9999999999;
+function fcRead(p,key){
+ if(typeof key!=='string'||!/^flightOption[0-9a-f]+$/.test(key)||typeof p?.[key]!=='string')return null;
+ try{
+ const x=JSON.parse(p[key]);
+ if(!x||typeof x!=='object'||Array.isArray(x)||!Object.entries(x).every(([k,v])=>/^[a-zA-Z]+$/.test(k)&&!['constructor','prototype'].includes(k)&&['number','string','boolean'].includes(typeof v)))return null;
+ if(!['date','dep','arr','num','carrier','time','times','memo','ref','leg','style'].every(k=>typeof x[k]==='string'))return null;
+ if(!/^\d{4}-\d\d-\d\d$/.test(x.date)||!Number.isFinite(Date.parse(x.date))||![x.dep,x.arr].every(s=>/^[A-Z]{3}$/.test(s))||x.dep===x.arr||!x.num.trim()||x.num.length>80||typeof x.dom!=='boolean')return null;
+ if(x.time&&!/^([01]\d|2[0-3]):[0-5]\d$/.test(x.time))return null;
+ if(!fcLegs.includes(x.leg)||!['group','per'].includes(x.style)||!fcFields.every(k=>fcFareOk(x[k]))||!Number.isSafeInteger(x.saved)||x.memo.length>1000)return null;
+ if(x.ref!==[x.date,x.dep,x.arr,x.num].join('|')||fcKey(x)!==key)return null;
+ return {...x,key,route:x.dep+' → '+x.arr}
+ }catch{return null}
+}
+function fcValid(t){
+ const p=t.plan||{};
+ return Object.keys(p).filter(k=>k.startsWith('flightOption')).every(k=>fcRead(p,k))&&
+ fcLegs.every(leg=>!p[fcChosen(leg)]||fcRead(p,p[fcChosen(leg)])?.leg===leg)&&
+ fcLegs.every(leg=>t.schedule.filter(x=>x.fcLeg===leg).length<=1)
+}
+const fcList=t=>Object.keys(t.plan||{}).filter(k=>k.startsWith('flightOption')).map(k=>fcRead(t.plan,k)).filter(Boolean);
+const fcPick=(t,leg)=>fcRead(t.plan,t.plan?.[fcChosen(leg)]);
+const fcRoute=x=>x.dep+' → '+x.arr;
+function fcAmount(t,x){
+ if(x.style==='group')return x.total===''?null:x.total;
+ const n=byAge(t),rates=[x.adult,x.child,x.baby];
+ if(!n.some(Boolean)||rates.some((v,i)=>n[i]>0&&v===''))return null;
+ return n.reduce((sum,c,i)=>sum+c*Number(rates[i]),Number(x.extra))
+}
+const fcPrice=n=>n===null?'요금 미입력':money(n);
+const fcScheduled=(t,x)=>t.schedule.find(s=>s.flightRef===x.ref||s.fcKey===x.key);
+const fcSelection=(t,x)=>t.plan?.[fcChosen(x.leg)]===x.key;
+let fcView={trip:'',filter:'all',sort:'saved'};
+function fcPanel(t){
+ if(fcView.trip!==t.id)fcView={trip:t.id,filter:'all',sort:'saved'};
+ return `<div id="fcBox" aria-labelledby="fcTitle">
+ <div class="spread fcTop"><h3 id="fcTitle">항공편 비교 <span id="fcCount" class="stayType"></span></h3>
+ <div class="row" id="fcTools"><div class="fcFilters" id="fcFilters"></div>
+ <select id="fcSort" aria-label="항공편 정렬"><option value="saved">저장순</option><option value="price">낮은 요금순</option><option value="time">이른 시각순</option></select></div></div>
+ <div id="fcSummary"></div><div id="fcRows"></div><p id="fcMsg" role="status"></p></div>`
+}
+function fcEdit(t,x){
+ const vals=['adult','child','baby'],counts=byAge(t);
+ function input(k,label,ph='미정'){return `<label>${label}<input name="${k}" data-fc-money type="text" inputmode="numeric" autocomplete="off" placeholder="${ph}" value="${budgetDisplay(x[k])}"></label>`}
+ const f=modal('항공편 요금 · 메모',`<div class="full fcRecap"><b>${esc(x.num)}　${fcRoute(x)}</b><small>${esc(x.carrier)} · ${x.date} · ${esc(x.times)}</small></div>
+ <label>구간<select name="leg">${fcLegs.map(k=>`<option value="${k}" ${x.leg===k?'selected':''}>${fcLabel(k)}</option>`).join('')}</select></label>
+ <label>편도 요금 입력 방식<select name="style"><option value="group">일행 전체</option><option value="per">성인 · 소아 · 유아별</option></select></label>
+ <div class="full" id="fcGroup">${input('total','일행 전체 편도 요금 (원) · 추가 비용 포함')}</div>
+ <div class="full" id="fcPer"><div class="tri">${vals.map((v,i)=>input(v,ages[i]+' 1인 × '+counts[i]+'명',counts[i]?'미정':'—')).join('')}</div>${input('extra','수하물 · 좌석 등 추가 비용 (일행 전체, 원)','0')}<small>인원이 있는 연령대는 무료인 경우 0을 입력하세요. 여행 인원이 바뀌면 합계를 다시 계산합니다.</small></div>
+ <div class="spread full fcRecap"><b>편도 합계</b><output id="fcPreview"></output></div>
+ <label class="full">메모<textarea name="memo" rows="3" maxlength="1000" placeholder="수하물, 취소 조건, 예약처 등">${esc(x.memo)}</textarea></label>
+ <small class="full">직접 확인한 요금을 입력하세요. 구간 변경 시 이 후보의 선택은 해제되며, 기존 일정은 유지됩니다.</small>
+ <button class="full" type="button" data-commit>수정 저장</button>`,d=>{
+ const r=collect(d);
+ if(!r)return showFieldError(f,null,'금액은 0~9,999,999,999원 사이의 정수로 입력하세요.');
+ if(r.leg!==x.leg&&fcSelection(t,x))delete t.plan[fcChosen(x.leg)];
+ t.plan[x.key]=JSON.stringify(r);
+ if(fcView.filter!=='all')fcView.filter=r.leg
+ });
+ f.elements.namedItem('style').value=x.style;
+ function collect(d){
+ const r=JSON.parse(t.plan[x.key]);r.style=d.style;r.leg=d.leg;r.memo=d.memo.trim();
+ for(const k of fcFields){
+ const raw=budgetDigits(d[k]);if(raw===null)return null;
+ r[k]=raw===''?'':Number(raw);if(!fcFareOk(r[k]))return null
+ }
+ return r
+ }
+ function update(){
+ const d=Object.fromEntries(new FormData(f)),r=collect(d);
+ $('fcGroup').hidden=d.style!=='group';$('fcPer').hidden=d.style!=='per';
+ $('fcPreview').textContent=r?fcPrice(fcAmount(t,r)):'금액 확인 필요'
+ }
+ for(const el of f.querySelectorAll('[data-fc-money]')){
+ el.onbeforeinput=e=>editTripBudget(el,e);el.oninput=e=>{if(!e.isComposing)formatTripBudget(el)}
+ }
+ f.addEventListener('input',update);f.addEventListener('change',update);update()
+}
+function fcApply(t,x){
+ if(!fcSelection(t,x)||fcScheduled(t,x))return;
+ const old=t.schedule.find(s=>s.fcLeg===x.leg);
+ const f=modal(old?'선택한 항공편으로 일정 교체':'선택한 항공편 일정에 반영',`<div class="fcRecap full"><b>${esc(x.num)} · ${fcRoute(x)}</b><small>${x.date} · ${esc(x.times)}</small></div>
+ ${old?`<div class="full notice warn">기존 ${fcLabel(x.leg)} 일정 ‘${esc(old.title)}’과 그 일정의 수정 내용이 교체됩니다. 비교 목록은 유지됩니다.</div>`:''}
+ ${(t.start&&x.date<t.start||t.end&&x.date>t.end)?'<small class="warn full">여행 기간 밖의 항공편입니다. 운항 날짜를 확인하세요.</small>':''}
+ <label class="full">일정 시작 시각 (선택)<input type="time" name="time" value="${x.dom?x.time:''}"></label>
+ <small class="full">${x.dom?'출발 공항을 일정에 등록합니다.':'국제선은 운항 시각 한 개만 제공됩니다. 출발 시각을 확인한 뒤 입력하거나 미정으로 두세요.'} 경비는 변경되지 않습니다.</small>
+ <button class="full" type="button" data-commit>${old?'기존 일정 교체':'일정에 반영'}</button>`,d=>{
+ if(fcScheduled(t,x)||!fcSelection(t,x))return showFieldError(f,null,'비교 목록을 다시 확인하세요.');
+ const time=d.time||'',dest=ordered(t,x.date);
+ const stop={id:old?.id||uid(),flightRef:x.ref,fcKey:x.key,fcLeg:x.leg,title:x.num+' · '+fcRoute(x),date:x.date,time,slot:time?slotOf({time}):'미정',place:(kacAirports[x.dep]||x.dep)+' 공항',detail:x.carrier+' · '+x.times+(x.dom?'':' · 출발·도착 시각은 항공사 확인 필요'),priority:3,duration:0,route:'yes'};
+ if(dest.length&&dayOrder(t,x.date)==='manual'){stop.daySort='manual';stop.position=old?.date===x.date&&old.position?old.position:Math.max(0,...dest.map(v=>Number(v.position)||0))+1}
+ if(old)t.schedule[t.schedule.indexOf(old)]=stop;else t.schedule.push(stop);
+ day=x.date;t.lastDay=day
+ })
+}
+function fcBind(t,refreshResults){
+ const panel=$('fcBox'),list=$('fcRows'),note=$('fcMsg'),sort=$('fcSort');
+ sort.value=fcView.sort;sort.onchange=()=>{fcView.sort=sort.value;paint()};
+ function paint(msg=''){
+ const items=fcList(t),chosen=fcLegs.map(leg=>fcPick(t,leg)),amount=x=>fcAmount(t,x);
+ const isPair=chosen.every(Boolean),priced=isPair&&chosen.every(x=>amount(x)!==null);
+ $('fcCount').textContent=items.length+'개 저장';
+ $('fcTools').hidden=!items.length;
+ $('fcFilters').innerHTML=['all',...fcLegs].map(k=>`<button type="button" data-filter="${k}" aria-pressed="${fcView.filter===k}">${k==='all'?'전체':fcLabel(k)+' '+items.filter(x=>x.leg===k).length}</button>`).join('');
+ $('fcSummary').innerHTML=items.length?`<div class="fcTotals">${fcLegs.map((leg,i)=>`<div><small>${fcLabel(leg)}</small><b>${chosen[i]?esc(chosen[i].num)+' · '+fcPrice(amount(chosen[i])):'선택 전'}</b></div>`).join('')}<div><small>선택한 두 편 합계</small><strong>${priced?money(amount(chosen[0])+amount(chosen[1])):isPair?'요금 미입력':'—'}</strong></div></div>
+ <small class="fcHelp">편도 기준 · 요금은 직접 입력합니다. 선택 후 ‘일정에 반영’을 눌러야 일정에 추가됩니다. 아래 왕복 견적과 경비는 별도로 관리됩니다.</small>`:'';
+ const visible=items.filter(x=>fcView.filter==='all'||x.leg===fcView.filter);
+ if(fcView.sort==='price')visible.sort((a,b)=>(amount(a)??Infinity)-(amount(b)??Infinity));
+ else if(fcView.sort==='time')visible.sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99')||a.date.localeCompare(b.date));
+ else visible.sort((a,b)=>a.saved-b.saved||a.key.localeCompare(b.key));
+ list.innerHTML=visible.length?visible.map(x=>{
+ const price=amount(x),picked=fcSelection(t,x),scheduled=fcScheduled(t,x);
+ const peers=items.filter(v=>v.leg===x.leg&&v.dep===x.dep&&v.arr===x.arr&&amount(v)!==null);
+ const isLow=price!==null&&peers.length>1&&price===Math.min(...peers.map(amount));
+ const action=(name,label,cls='quiet')=>`<button type="button" class="${cls}" data-do="${name}" data-id="${x.key}">${label}</button>`;
+ return `<div class="fcItem ${picked?'fcActive':''}">
+ <div class="fcFlight"><div class="row"><span class="fcTag">${fcLabel(x.leg)}</span><b>${esc(x.num)}</b>${picked?'<span class="fcMark">✓ 선택</span>':''}</div><small>${esc(x.carrier)}</small></div>
+ <div class="fcWhen"><b>${fcRoute(x)}</b><small>${x.date} · ${esc(x.times)}</small></div>
+ <div class="fcCost">${isLow?'<span class="lowest">노선 최저</span>':''}<b>${fcPrice(price)}</b><small>${x.style==='per'?'인원별 합산':'일행 전체'}</small></div>
+ <div class="fcButtons">${action('edit','요금 · 메모') }${action('delete','삭제','quiet fcDelete')}${action('pick',picked?'선택 해제':'이 편 선택',picked?'secondary':'fcPrimary')}</div>
+ ${x.memo?`<p class="fcMemo">${esc(x.memo)}</p>`:''}
+ ${picked||scheduled?`<div class="fcBottom">${scheduled?action('view','일정에 반영됨 · 보기','secondary'):action('apply',t.schedule.some(s=>s.fcLeg===x.leg)?'일정 교체':'일정에 반영','fcPrimary')}</div>`:''}
+ </div>`
+ }).join(''):`<div class="fcEmpty">${items.length?'이 구간에 저장한 항공편이 없습니다.':'항공편을 조회하고 ‘비교 목록에 저장’을 눌러 후보를 모아보세요.'}<button type="button" class="secondary" data-search>항공편 조회 열기</button></div>`;
+ note.textContent=msg;
+ const jump=$('fcJump');jump.hidden=!items.length;jump.textContent='비교 목록 보기 ('+items.length+') ↓'
+ }
+ panel.onclick=e=>{
+ const b=e.target.closest('button');if(!b||current()!==t)return;
+ if(b.hasAttribute('data-search')){$('kac').open=true;$('kac').scrollIntoView({block:'start'});return}
+ if(b.dataset.filter){fcView.filter=b.dataset.filter;paint();return}
+ const x=fcRead(t.plan,b.dataset.id);if(!x)return;
+ const select=fcChosen(x.leg);
+ switch(b.dataset.do){
+ case 'edit':fcEdit(t,x);return;
+ case 'view':day=fcScheduled(t,x).date;t.lastDay=day;save();go('schedule');return;
+ case 'apply':fcApply(t,x);return;
+ case 'pick':
+ if(fcSelection(t,x))delete t.plan[select];else t.plan[select]=x.key;
+ save();paint('선택을 변경했습니다. 기존 일정은 그대로 유지됩니다.');return;
+ case 'delete':
+ modal('항공편 후보 삭제',`<p class="full">${x.date} · ${esc(x.num)} (${fcRoute(x)})을 비교 목록에서 삭제할까요?${fcScheduled(t,x)?' 이미 반영한 일정은 유지됩니다.':''}</p><button type="button" class="secondary" onclick="$('tripDialog').close()">취소</button><button type="button" data-commit class="danger">후보 삭제</button>`,()=>{
+ if(fcSelection(t,x))delete t.plan[select];delete t.plan[x.key];
+ if(!fcList(t).length)fcView.filter='all'
+ });return
+ }
+ };
+ $('fcJump').onclick=()=>{fcView.filter='all';paint();panel.scrollIntoView({block:'start'})};
+ paint();
+ return (r,back)=>{
+ if(current()!==t)return;
+ const k=fcKey(r);
+ if(t.plan[k])return;
+ const candidate={...r,leg:back?'back':'out',style:'group',adult:'',child:'',baby:'',extra:'',total:'',memo:'',saved:Date.now()};
+ const encoded=JSON.stringify(candidate);
+ if(!fcRead({[k]:encoded},k))return '항공편 형식을 확인할 수 없어 저장하지 못했습니다.';
+ t.plan[k]=encoded;fcView.filter='all';save();paint();refreshResults();
+ return r.num+'편을 비교 목록에 저장했습니다. 일정은 변경되지 않았습니다.'
+ }
+}
+
 function kacInit(t){
  if(kacState?.trip===t.id&&kacState.period===[t.start,t.end,t.destination,t.type].join('|'))return;
  const dom=t.type==='국내',dest=String(t.destination||''),arr=kacCode(dest)||Object.keys(kacAirports).find(k=>kacAirports[k].split(' ').some(s=>s.length>1&&dest.includes(s)))||'';
@@ -1047,7 +1270,7 @@ function kacPanel(t){
  <button id="kacClear" type="button" class="quiet">인증 지우기</button><button id="kacFind" type="button">항공편 검색</button>
  </div>
  ${kacWeb?'':`<small>인증키는 현재 창에서만 사용하고 여행 데이터와 백업에 저장하지 않습니다.</small>`}
- <p id="kacStatus" role="status"></p><div id="kacRows"></div><button id="kacMore" class="secondary" type="button" hidden>다음 결과 더 보기</button>
+ <p id="kacStatus" role="status"></p><button type="button" id="fcJump" class="quiet" hidden>비교 목록 보기</button><div id="kacRows"></div><button id="kacMore" class="secondary" type="button" hidden>다음 결과 더 보기</button>
  </div></details>`
 }
 const kacFault=code=>({400:'날짜, 공항 코드와 인증키 형식을 확인하세요.',401:'인증에 실패했습니다. 입력한 키 또는 접속 코드를 확인하세요.',403:'접근이 거절됐습니다. 인증키와 활용 신청 상태를 확인하세요.',429:'호출 한도를 초과했습니다. 잠시 후 다시 시도하세요.',503:'Supabase 함수의 비밀값 설정을 확인하세요.'})[code]||'운항정보 서버에 연결하지 못했습니다. 잠시 후 다시 시도하세요.';
@@ -1106,7 +1329,7 @@ function kacRow(x,q){
  if((a.length===8&&a>d)||(b.length===8&&b<d)||/^(N|0)$/i.test(x[prefix+day]||'')||/화물|cargo/i.test(x.flightPurpose||''))return null;
  const dep=(dom?x.startcityCode:x.airportCode)?.toUpperCase(),arr=(dom?x.arrivalcityCode:x.cityCode)?.toUpperCase();
  if(dep!==q.dep||arr!==q.arr)return null;
- const num=x[prefix+'Num']||'',carrier=x.airlineKorean||x.airlineEnglish||'항공사 미표시';
+ const num=String(x[prefix+'Num']||'').trim(),carrier=x.airlineKorean||x.airlineEnglish||'항공사 미표시';
  if(!num)return null;
  const clock=s=>{const v=String(s||'').replace(':','').padStart(4,'0');return s&&/^([01]\d|2[0-3])[0-5]\d$/.test(v)?v.slice(0,2)+':'+v.slice(2):''};
  const time=clock(dom?x.domesticStartTime:x.internationalTime),end=dom?clock(x.domesticArrivalTime):'';
@@ -1119,6 +1342,7 @@ function kacBind(t){
  const key=$('kacKey'),goBtn=$('kacFind'),more=$('kacMore'),status=$('kacStatus'),rows=$('kacRows');
  const alive=()=>box.isConnected&&kacState===q;
  kacHint();
+ const saveOption=fcBind(t,draw);
  box.ontoggle=()=>{if(alive())q.open=box.open};
  function route(){
  $('kacRoute').textContent=[q.dep,q.arr].map(v=>{const k=kacCode(v);return k?(kacAirports[k]||k)+' ('+k+')':'공항 선택'}).join('　→　')
@@ -1137,16 +1361,13 @@ function kacBind(t){
  function draw(){
  status.textContent=q.msg;more.hidden=!q.more;rows.replaceChildren();
  for(const r of q.rows){
- const exists=t.schedule.some(x=>x.flightRef===r.ref),row=document.createElement('div');
+ const exists=!!fcRead(t.plan,fcKey(r)),row=document.createElement('div');
  row.className='kacRow';
- row.innerHTML=`<div><b>${esc(r.num)}</b><small>${esc(r.carrier)}</small></div><div><b>${r.route}</b><small>${r.date}</small></div><strong>${r.times}</strong><button type="button" class="secondary">${exists?'일정에 담김':'일정에 담기'}</button>`;
+ row.innerHTML=`<div><b>${esc(r.num)}</b><small>${esc(r.carrier)}</small></div><div><b>${esc(r.route)}</b><small>${esc(r.date)}</small></div><strong>${esc(r.times)}</strong><button type="button" class="secondary">${exists?'저장됨 ✓':'비교 목록에 저장'}</button>`;
  const add=row.querySelector('button');add.disabled=exists;add.onclick=()=>{
- if(t.schedule.some(x=>x.flightRef===r.ref))return;
- const dest=ordered(t,r.date),time=r.dom?r.time:'';
- const stop={id:uid(),flightRef:r.ref,title:r.num+' · '+r.route,date:r.date,time,slot:time?slotOf({time}):'미정',place:(kacAirports[r.dep]||r.dep)+' 공항',detail:r.carrier+' · '+r.times+(r.dom?'':' · 출발·도착 시각은 항공사 확인 필요'),priority:3,duration:0,route:'yes'};
- if(dest.length&&dayOrder(t,r.date)==='manual'){stop.daySort='manual';stop.position=Math.max(0,...dest.map(x=>Number(x.position)||0))+1}
- t.schedule.push(stop);day=r.date;t.lastDay=day;save();add.disabled=true;add.textContent='일정에 담김';
- q.msg=r.num+'편을 일정에 담았습니다.'+(r.dom?'':' 국제선은 시각의 기준을 확인한 뒤 일정에서 시작 시각을 지정하세요.');status.textContent=q.msg
+ if(t.plan[fcKey(r)])return;
+ const msg=saveOption(r,q.back);if(!msg)return;
+ status.textContent=msg;
  };
  rows.append(row)
  }
@@ -1228,6 +1449,7 @@ function plan(t){
  <div class="notice spread"><div><b>${t.members.length?people(t):'비교할 여행 인원을 등록하세요.'}</b><br><small>운항사별 연령 기준을 확인하세요. 무료인 경우 0원을 입력합니다.</small></div><div class="row"><button class="secondary" onclick="go('members')">구성원 수정</button><button onclick="bulk()">＋ 인원 추가</button></div></div>
  <div class="comparison"><h3>01　항공과 배편</h3><small>모든 인원의 왕복 요금과 일행 전체에 드는 추가 비용을 더합니다.</small></div>
  ${kacPanel(t)}
+ ${fcPanel(t)}
  <div class="compare">${box('air')}${box('ship')}</div><div class="result" id="rideResult"></div>
 <div class="comparison spread" id="lodgingHeading"><div><h3>02　숙박비교　<span class="stayType" id="stayCount"></span></h3>
  <small>여행마다 숙소 10곳을 저장할 수 있어요. 전체 일행의 전 일정 요금을 비교합니다.</small></div>
@@ -2047,7 +2269,7 @@ async function openMap(el,pts,stops){
  })
  }catch{fail()}
 }
-// Chang's Tour 2.1 — the only client configuration is a project ref and a publishable key.
+// Chang's Tour 2.2 — the only client configuration is a project ref and a publishable key.
 const ctRef='jgmvxjftolojdpxzbgzk',ctKey='sb_publishable_5nwJBGbFtdFiAQODeUjB0Q_bhaPTS1f';
 const ctBucket='changs2_'+ctRef;
 let ctLinks={},ctPending='',ctApi,ctSession,ctRealtime=false,ctInvite='',ctAdminRoom='',ctWaitTimer,ctDirtyForm=false;
