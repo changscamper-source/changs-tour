@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="ko"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Chang's Tour 2.2.1 · 우리 여행 플래너</title><style>
+<title>Chang's Tour 2.2.2 · 우리 여행 플래너</title><style>
 *{box-sizing:border-box;min-width:0}[hidden]{display:none!important}body{margin:0;background:#f5f6f2;color:#203d3c;font:15px/1.55 -apple-system,BlinkMacSystemFont,"Pretendard","Noto Sans KR","Malgun Gothic",sans-serif;word-break:keep-all;overflow-wrap:anywhere;letter-spacing:-.025em}
 :root{--green:#126559;--line:#dfe7e2;--tint:#edf5f1;--sub:#607573;--warm:#a64a2b}
 header{background:white;border-bottom:1px solid var(--line)}header>div,main{width:min(1140px,94%);margin:auto}header>div{height:74px}main{padding:24px 0}h1,h2,h3,p{margin:0}h1{font-size:23px;letter-spacing:-1px}h1 svg{vertical-align:middle;margin-right:5px}h2{font-size:22px;letter-spacing:-.04em}h3{font-size:17px}small,.muted,footer,.hint{font-size:13px;color:var(--sub);font-weight:400}a{color:var(--green);font-weight:600;text-underline-offset:3px}
@@ -246,7 +246,7 @@ textarea{resize:vertical}
  .member15 input,.member15 select,.rate input{min-height:44px}
 }
 </style></head>
-<body><header><div><h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#136458"/><path d="M5 17 26 6 18 27 14 19 23 9 12 17Z" fill="#fff4d5"/></svg> Chang's Tour <small class="ver">2.2.1</small></h1><button onclick="openTrip()">＋ 여행 만들기</button></div></header>
+<body><header><div><h1><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="10" fill="#136458"/><path d="M5 17 26 6 18 27 14 19 23 9 12 17Z" fill="#fff4d5"/></svg> Chang's Tour <small class="ver">2.2.2</small></h1><button onclick="openTrip()">＋ 여행 만들기</button></div></header>
 <div id="status" role="alert"></div>
 <main><div class="spread top"><select id="tripSelect" aria-label="여행 선택" onchange="selectTrip(this.value)"></select><div class="row"><button class="quiet" onclick="backup()">백업 저장 ↓</button><button class="quiet" onclick="$('importFile').click()">가져오기 ↑</button><input type="file" id="importFile" accept=".json" hidden onchange="restore(this)"></div></div>
 <div class="ctBar"><span id="ctStatus" role="status"></span><button class="quiet" id="ctRefresh" onclick="ctSoon(db.current,1)" hidden>동기화</button><button id="ctResolve" onclick="window.ctResolve()" hidden>충돌 해결</button><button id="ctJoin" class="secondary" onclick="window.ctJoin()">코드로 참여</button><button id="ctLaunch" onclick="window.ctLaunch()">공동 편집</button></div>
@@ -265,7 +265,7 @@ textarea{resize:vertical}
 <g transform="translate(424,42) rotate(-14)" fill="#164f4e"><path d="m-29-2 4-8 4 1 5 6 13-1-8-15 6 1 14 14 17 1q8 3 0 6L9 4-5 18l-6 1 8-15-13-1-6 6-4 1Z"/><path d="M-43 0Q-110-9-210 20" fill="none" stroke="#fff6dd" stroke-width="1.5" stroke-dasharray="5 6"/></g></svg>
 <div id="intro"></div></div>
 <div class="cards" id="stats"></div><nav id="nav" aria-label="여행 메뉴"></nav><section id="content"></section>
-<footer>Chang's Tour 2.2.1 · Google Maps 사용 시 <a href="https://www.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google 지도 이용약관</a>과 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>이 적용됩니다. 검색어와 경로 조회에 필요한 위치가 Google로 전송됩니다.<br>이 브라우저에 자동 저장됩니다. 기기나 파일 경로를 변경하기 전 백업 파일을 저장하세요. 여권번호나 카드번호는 입력하지 마세요. 백업에는 모든 여행이 포함됩니다. 공동 편집을 시작한 여행만 승인된 일행과 공유합니다.</footer></main>
+<footer>Chang's Tour 2.2.2 · Google Maps 사용 시 <a href="https://www.google.com/help/terms_maps/" target="_blank" rel="noopener noreferrer">Google 지도 이용약관</a>과 <a href="https://policies.google.com/privacy" target="_blank" rel="noopener noreferrer">개인정보처리방침</a>이 적용됩니다. 검색어와 경로 조회에 필요한 위치가 Google로 전송됩니다.<br>이 브라우저에 자동 저장됩니다. 기기나 파일 경로를 변경하기 전 백업 파일을 저장하세요. 여권번호나 카드번호는 입력하지 마세요. 백업에는 모든 여행이 포함됩니다. 공동 편집을 시작한 여행만 승인된 일행과 공유합니다.</footer></main>
 <dialog id="ctModal" aria-labelledby="ctTitle"><div class="spread"><h2 id="ctTitle">공동 편집</h2><button class="quiet" onclick="$('ctModal').close()">닫기 ✕</button></div><div id="ctBody"></div><p id="ctError" role="status"></p></dialog>
 <dialog id="tripDialog"><div class="spread"><h2 id="dialogTitle"></h2><button class="quiet" onclick="$('tripDialog').close()">닫기 ✕</button></div><form id="tripForm"></form></dialog>
 <script>/* MIT License
@@ -1137,11 +1137,23 @@ async function kacAuthorize(opts,params,credential,remember){
 }
 
 function kacCode(s){
- const key=s.trim().toUpperCase().replace(/(국제)?공항/g,'').trim();
+ const key=String(s||'').normalize('NFKC').trim().toUpperCase();
  if(/^[A-Z]{3}$/.test(key))return key;
- const list=Object.keys(kacAirports).filter(k=>kacAirports[k].split(' ').some(p=>p===key)||kacAirports[k]===key||key===k+' · '+kacAirports[k]);
+ const canon=v=>v.replace(/(?:국제)?공항|(?:INTERNATIONAL\s*)?AIRPORT/g,'').replace(/[\s·/()\-]/g,'');
+ const clean=canon(key),alias=['인천','서울인천','INCHEON','SEOULINCHEON'];
+ if(alias.includes(clean)||alias.some(v=>clean===v+'ICN'||clean==='ICN'+v))return 'ICN';
+ const list=Object.keys(kacAirports).filter(k=>kacAirports[k].split(' ').some(p=>canon(p)===clean)||canon(kacAirports[k])===clean||clean===k+canon(kacAirports[k])||clean===canon(kacAirports[k])+k);
  return list.length===1?list[0]:''
 }
+const kacIsIcn=(dep,arr)=>dep==='ICN'||arr==='ICN';
+function kacIcnDate(date,now=Date.now()){
+ const today=new Date(now+9*3600000).toISOString().slice(0,10);
+ const day=Date.parse(today+'T00:00:00Z'),wanted=Date.parse(date+'T00:00:00Z');
+ return {valid:/^\d{4}-\d{2}-\d{2}$/.test(date)&&Number.isFinite(wanted)&&new Date(wanted).toISOString().slice(0,10)===date&&wanted>=day-3*86400000&&wanted<=day+6*86400000,min:new Date(day-3*86400000).toISOString().slice(0,10),max:new Date(day+6*86400000).toISOString().slice(0,10)}
+}
+const kacIcnHelp='인천공항은 조회일 기준 3일 전부터 6일 후까지 승인된 운항정보를 제공합니다.';
+const kacIcnApproval='인천공항 API 인증 오류입니다. 공공데이터포털에서 ‘인천국제공항공사_여객기 운항 현황 상세 조회 서비스’ 활용 승인을 확인하세요.';
+
 // Store one JSON string per quote inside plan so 2.1 backups and synced clients retain it.
 // Stable keys let simultaneous saves of the same service coalesce.
 const fcLegs=['out','back'],fcLabel=leg=>leg==='out'?'가는 편':'오는 편';
@@ -1232,12 +1244,12 @@ function fcApply(t,x){
  const f=modal(old?'선택한 항공편으로 일정 교체':'선택한 항공편 일정에 반영',`<div class="fcRecap full"><b>${esc(x.num)} · ${fcRoute(x)}</b><small>${x.date} · ${esc(x.times)}</small></div>
  ${old?`<div class="full notice warn">기존 ${fcLabel(x.leg)} 일정 ‘${esc(old.title)}’과 그 일정의 수정 내용이 교체됩니다. 비교 목록은 유지됩니다.</div>`:''}
  ${(t.start&&x.date<t.start||t.end&&x.date>t.end)?'<small class="warn full">여행 기간 밖의 항공편입니다. 운항 날짜를 확인하세요.</small>':''}
- <label class="full">일정 시작 시각 (선택)<input type="time" name="time" value="${x.dom?x.time:''}"></label>
- <small class="full">${x.dom?'출발 공항을 일정에 등록합니다.':'국제선은 운항 시각 한 개만 제공됩니다. 출발 시각을 확인한 뒤 입력하거나 미정으로 두세요.'} 경비는 변경되지 않습니다.</small>
+ <label class="full">일정 시작 시각 (선택)<input type="time" name="time" value="${x.dom||x.source==='ICN'?x.time:''}"></label>
+ <small class="full">${x.source==='ICN'?'인천 '+(x.dateBasis==='arrival'?'도착':'출발')+' 날짜와 시각을 일정에 등록합니다. 상대 공항 시각은 항공사에서 확인하세요.':x.dom?'출발 공항을 일정에 등록합니다.':'국제선은 운항 시각 한 개만 제공됩니다. 출발 시각을 확인한 뒤 입력하거나 미정으로 두세요.'} 경비는 변경되지 않습니다.</small>
  <button class="full" type="button" data-commit>${old?'기존 일정 교체':'일정에 반영'}</button>`,d=>{
  if(fcScheduled(t,x)||!fcSelection(t,x))return showFieldError(f,null,'비교 목록을 다시 확인하세요.');
  const time=d.time||'',dest=ordered(t,x.date);
- const stop={id:old?.id||uid(),flightRef:x.ref,fcKey:x.key,fcLeg:x.leg,title:x.num+' · '+fcRoute(x),date:x.date,time,slot:time?slotOf({time}):'미정',place:(kacAirports[x.dep]||x.dep)+' 공항',detail:x.carrier+' · '+x.times+(x.dom?'':' · 출발·도착 시각은 항공사 확인 필요'),priority:3,duration:0,route:'yes'};
+ const stop={id:old?.id||uid(),flightRef:x.ref,fcKey:x.key,fcLeg:x.leg,title:x.num+' · '+fcRoute(x),date:x.date,time,slot:time?slotOf({time}):'미정',place:(x.source==='ICN'?'인천국제':kacAirports[x.dep]||x.dep)+' 공항',detail:x.carrier+' · '+x.times+(x.source==='ICN'?' · 상대 공항 시각은 항공사 확인 필요':x.dom?'':' · 출발·도착 시각은 항공사 확인 필요'),priority:3,duration:0,route:'yes'};
  if(dest.length&&dayOrder(t,x.date)==='manual'){stop.daySort='manual';stop.position=old?.date===x.date&&old.position?old.position:Math.max(0,...dest.map(v=>Number(v.position)||0))+1}
  if(old)t.schedule[t.schedule.indexOf(old)]=stop;else t.schedule.push(stop);
  day=x.date;t.lastDay=day
@@ -1317,19 +1329,20 @@ function kacInit(t){
 function kacPanel(t){
  kacInit(t);
  const q=kacState;
- return `<details class="kac" id="kac" ${q.open?'open':''}><summary><span>항공편 조회</span><small>한국공항공사 · 국내선 / 국제선</small></summary>
+ return `<details class="kac" id="kac" ${q.open?'open':''}><summary><span>항공편 조회</span><small>한국공항공사 / 인천국제공항공사</small></summary>
  <div class="kacInside">
  <div class="spread"><div class="row"><button type="button" id="kacOut">가는 편</button><button type="button" id="kacBack">오는 편</button></div><small>여행 날짜를 기준으로 검색합니다. 항공권 가격과 잔여석은 제공되지 않습니다.</small></div>
  <div class="kacGrid">
  <label>구분<select id="kacMode"><option value="int">국제선</option><option value="dom">국내선</option></select></label>
- <label>출발 공항<input id="kacDep" placeholder="김해 또는 PUS" list="kacPorts" autocomplete="off"></label>
+ <label>출발 공항<input id="kacDep" placeholder="김해 / 인천 / ICN" list="kacPorts" autocomplete="off"></label>
  <label>도착 공항<input id="kacArr" placeholder="후쿠오카 또는 FUK" list="kacPorts" autocomplete="off"></label>
- <label>운항 날짜<input type="date" id="kacDate"></label>
+ <label><span id="kacDateLabel">운항 날짜</span><input type="date" id="kacDate"></label>
  <label>항공사 코드 (선택)<input id="kacAir" list="kacCarriers" placeholder="전체" autocomplete="off" maxlength="2"></label>
  </div>
  <datalist id="kacPorts">${Object.entries(kacAirports).map(([k,v])=>`<option value="${k}">${v}</option>`).join('')}</datalist>
  <datalist id="kacCarriers"><option value="KE">대한항공</option><option value="OZ">아시아나항공</option><option value="7C">제주항공</option><option value="BX">에어부산</option><option value="LJ">진에어</option><option value="TW">티웨이항공</option></datalist>
  <small id="kacRoute"></small>
+ <div id="kacIcnInfo" class="notice" hidden><small id="kacIcnText"></small><div class="row" style="margin-top:8px"><a id="kacIcnSchedule" class="btn secondary" href="https://www.airport.kr/ap_ko/870/subview.do" target="_blank" rel="noopener noreferrer">인천공항 정기 출발편 확인 ↗</a><a href="https://www.data.go.kr/data/15112968/openapi.do" target="_blank" rel="noopener noreferrer">API 활용 신청 ↗</a></div></div>
  <div class="kacAuth">
  ${kacWeb?`<div class="kacLogin"><b id="kacAccess"></b><details id="kacOptions"><summary>조회 인증 설정</summary>`:''}
  <label>${kacWeb?'조회용 접속 코드':'공공데이터포털 일반 인증키'}<input id="kacKey" type="password" autocomplete="off" spellcheck="false" placeholder="${kacCredential?'현재 창에서 사용 중':kacWeb?'공항공사 인증키 입력 금지':'인증키 붙여넣기'}"></label>
@@ -1364,9 +1377,13 @@ async function kacRequest(p,credential,project,remember){
  kacCredential='';
  throw Error('인증에 실패했습니다. 공동 편집 승인과 함수 버전을 확인하거나 접속 코드를 입력하세요.')
  }
+ if(kacIsIcn(p.dep,p.arr)){
+ if(res.status===424||res.status===403)throw Error(kacIcnApproval);
+ if(res.status===422)throw Error(kacIcnHelp);
+ }
  throw Error(kacFault(res.status))
  }
- const data=kacParse(await res.text());
+ const data=kacParse(await res.text(),kacIsIcn(p.dep,p.arr));
  if(kacWeb&&credential){
  const receipt=res.headers.get('X-Changs-Receipt');
  if(remember&&receipt&&/^\d{13}\.[0-9a-f]{64}$/.test(receipt)){
@@ -1375,21 +1392,36 @@ async function kacRequest(p,credential,project,remember){
  }
  return data
 }
-function kacParse(text){
+function kacParse(text,icn=false){
  const doc=new DOMParser().parseFromString(text,'application/xml');
  const get=(node,k)=>node.getElementsByTagName(k)[0]?.textContent.trim()||'';
  const code=get(doc,'resultCode')||get(doc,'returnReasonCode');
  if(/^(03|3)$/.test(code))return {items:[],total:0,size:100};
  if(!/^0+$/.test(code)||doc.querySelector('parsererror')||!doc.querySelector('body')){
  const msg=get(doc,'returnAuthMsg')||get(doc,'resultMsg')||text.slice(0,150);
- if(['20','21','30','31','32','33'].includes(code)||/SERVICE_KEY|UNREGISTERED|UNAUTHORIZED|ACCESS_DENIED/i.test(msg))throw Error('공공데이터 인증 오류입니다. 인증키와 ‘항공기 운항 스케줄 정보_GW’ 활용 승인을 확인하세요.');
+ if(['20','21','30','31','32','33'].includes(code)||/SERVICE_KEY|UNREGISTERED|UNAUTHORIZED|ACCESS_DENIED/i.test(msg))throw Error(icn?kacIcnApproval:'공공데이터 인증 오류입니다. 인증키와 ‘항공기 운항 스케줄 정보_GW’ 활용 승인을 확인하세요.');
  if(code==='22'||/LIMITED_NUMBER|QUOTA/i.test(msg))throw Error(kacFault(429));
  throw Error('공항공사 응답을 확인할 수 없습니다. '+(/^\d{1,4}$/.test(code)?'오류 코드 '+code:'인증키와 서비스 상태를 확인하세요.'))
  }
  const items=Array.from(doc.querySelectorAll('items > item'),node=>Object.fromEntries(Array.from(node.children,c=>[c.localName,c.textContent.trim()])));
  return {items,total:Number(get(doc,'totalCount'))||items.length,size:Number(get(doc,'numOfRows'))||100}
 }
+function kacIcnRow(x,q){
+ const departing=q.dep==='ICN',get=k=>Object.entries(x).find(([a])=>a.toLowerCase()===k.toLowerCase())?.[1]||'';
+ const other=get('airportCode').trim().toUpperCase(),num=get('flightId').trim().toUpperCase();
+ const stamp=get('scheduleDateTime').replace(/[^0-9]/g,''),date=q.date;
+ if(other!==(departing?q.arr:q.dep)||!num||stamp.length<12||stamp.slice(0,8)!==date.replaceAll('-',''))return null;
+ if(q.air&&!num.startsWith(q.air))return null;
+ const hhmm=stamp.slice(8,12);
+ if(!/^([01]\d|2[0-3])[0-5]\d$/.test(hhmm))return null;
+ const time=hhmm.slice(0,2)+':'+hhmm.slice(2),basis=departing?'출발':'도착';
+ const remark=get('remark'),changed=get('estimatedDateTime').replace(/[^0-9]/g,'');
+ const actual=changed.length>=12&&changed.slice(0,12)!==stamp.slice(0,12)?' · 변경 '+changed.slice(4,6)+'/'+changed.slice(6,8)+' '+changed.slice(8,10)+':'+changed.slice(10,12):'';
+ const times='인천 '+basis+' 예정 '+time+actual+(remark?' · '+remark:'')+(/^(slave|s)$/i.test(get('codeshare'))?' · 공동운항':'');
+ return {num,carrier:get('airline')||'항공사 미표시',date,route:q.dep+' → '+q.arr,dep:q.dep,arr:q.arr,times,time,dom:q.mode==='dom',source:'ICN',dateBasis:departing?'departure':'arrival',ref:[date,q.dep,q.arr,num].join('|')}
+}
 function kacRow(x,q){
+ if(kacIsIcn(q.dep,q.arr))return kacIcnRow(x,q);
  const dom=q.mode==='dom',prefix=dom?'domestic':'international';
  const day=['Sun','Mon','Tue','Wed','Thu','Fri','Sat'][new Date(q.date+'T00:00:00Z').getUTCDay()];
  const serial=v=>(v||'').replace(/\D/g,'').slice(0,8),a=serial(x[prefix+'Stdate']),b=serial(x[prefix+'Eddate']),d=serial(q.date);
@@ -1412,7 +1444,11 @@ function kacBind(t){
  const saveOption=fcBind(t,draw);
  box.ontoggle=()=>{if(alive())q.open=box.open};
  function route(){
- $('kacRoute').textContent=[q.dep,q.arr].map(v=>{const k=kacCode(v);return k?(kacAirports[k]||k)+' ('+k+')':'공항 선택'}).join('　→　')
+ const dep=kacCode(q.dep),arr=kacCode(q.arr),icn=kacIsIcn(dep,arr);
+ $('kacRoute').textContent=[dep,arr].map(k=>k?(kacAirports[k]||k)+' ('+k+')':'공항 선택').join('　→　')+(dep&&arr?' · '+(icn?'인천국제공항공사':'한국공항공사'):'');
+ $('kacDateLabel').textContent=icn?(dep==='ICN'?'인천 출발 날짜':'인천 도착 날짜'):'운항 날짜';
+ $('kacIcnInfo').hidden=!icn;
+ if(icn){const r=kacIcnDate(q.date);$('kacIcnSchedule').href=dep==='ICN'?'https://www.airport.kr/ap_ko/870/subview.do':'https://www.airport.kr/ap_ko/873/subview.do';$('kacIcnSchedule').textContent='인천공항 정기 '+(dep==='ICN'?'출발':'도착')+'편 확인 ↗';$('kacIcnText').textContent=kacIcnHelp+' ('+r.min+' ~ '+r.max+'). '+(dep==='ICN'?'인천 출발 시각':'인천 도착 시각')+' 기준입니다. 먼 날짜의 계획은 공식 정기 운항편 또는 항공사 홈페이지를 확인하세요.'}
  }
  function reset(){
  q.rows=[];q.more=false;q.msg='';q.page=0;q.reverse=false;draw()
@@ -1444,11 +1480,14 @@ function kacBind(t){
  let busy=false;
  async function lookupPage(next){
  if(busy)return;
- const dep=kacCode(q.dep),arr=kacCode(q.arr),air=q.air.trim().toUpperCase(),date=q.date.replaceAll('-','');
+ const dep=kacCode(q.dep),arr=kacCode(q.arr),air=q.air.trim().toUpperCase(),date=q.date.replaceAll('-',''),icn=kacIsIcn(dep,arr);
  if(!next)reset();
  const warn=(el,msg)=>{status.textContent=msg;el.focus()};
  if(!dep||!arr||dep===arr)return warn(!dep?nodes.dep:nodes.arr,'서로 다른 공항을 선택하거나 영문 3자리 공항 코드를 입력하세요.');
  if(date.length!==8)return warn(nodes.date,'운항 날짜를 입력하세요.');
+ if(icn&&['GMP','PUS','CJU','TAE','CJJ','KWJ','MWX','RSU','USN','KUV','KPO','HIN','WJU','YNY'].includes(dep==='ICN'?arr:dep)!==(q.mode==='dom'))return warn(nodes.mode,'인천공항 노선의 국내선·국제선 구분을 확인하세요.');
+ if(icn&&!kacWeb)return warn(nodes.dep,'인천공항 조회는 웹 버전에서 이용해 주세요.');
+ if(icn&&!kacIcnDate(q.date).valid){const r=kacIcnDate(q.date);return warn(nodes.date,kacIcnHelp+' ('+r.min+' ~ '+r.max+') 정기 운항편은 위 공식 사이트에서 확인하세요.');}
  if(air&&!/^[A-Z0-9]{2}$/.test(air))return warn(nodes.air,'항공사 코드는 두 자리로 입력하세요. 예) KE');
  const id=kacWeb?ctRef:'';
  const typed=key.value.trim(),secret=typed||kacCredential;
@@ -1460,9 +1499,9 @@ function kacBind(t){
  }else if(!/^([A-Za-z0-9+/_=.-]|%[A-Fa-f0-9]{2}){8,512}$/.test(secret))return warn(key,'공공데이터포털 일반 인증키를 입력하세요.');
  key.value='';
  const page=next?q.page+1:1,params={mode:q.mode,date,dep,arr,air,page};
- const state={mode:q.mode,date:q.date,dep,arr};
+ const state={mode:q.mode,date:q.date,dep,arr,air};
  const controls=box.querySelectorAll('input,select,button');
- busy=true;controls.forEach(b=>b.disabled=true);goBtn.textContent='조회 중…';status.textContent='한국공항공사 운항 스케줄을 조회하고 있습니다.';
+ busy=true;controls.forEach(b=>b.disabled=true);goBtn.textContent='조회 중…';status.textContent=(icn?'인천국제공항공사':'한국공항공사')+' 운항정보를 조회하고 있습니다.';
  try{
  let reverse=next&&q.reverse;
  async function run(){
@@ -1479,7 +1518,7 @@ function kacBind(t){
  }
  kacHint();
  if(remember&&!kacProof())$('kacAccess').textContent='이 탭에서만 인증됨 · 함수 버전과 익명 로그인, 저장 공간을 확인하세요.';
- if(!next&&q.mode==='dom'&&!data.flights.length&&data.total<=data.size){
+ if(!next&&!icn&&q.mode==='dom'&&!data.flights.length&&data.total<=data.size){
  reverse=true;const alt=await run();if(!alive())return;
  if(alt.flights.length||alt.total>alt.size)data=alt;else reverse=false
  }
@@ -1487,9 +1526,9 @@ function kacBind(t){
  const unique=new Map([...q.rows,...data.flights].map(r=>[r.ref,r]));
  q.rows=[...unique.values()].sort((a,b)=>(a.time||'99:99').localeCompare(b.time||'99:99'));
  q.more=page*data.size<data.total&&page<100;
- q.msg=(q.rows.length?'운항 예정 '+q.rows.length+'편 · '+new Date().toLocaleTimeString('ko-KR')+' 조회':'해당 조건의 운항편을 찾지 못했습니다. 날짜와 노선, 운항표 등록 여부를 확인하세요.')+(q.more?' 다음 결과가 있습니다.':'')+(q.rows.length&&q.mode==='int'?' 국제선은 공사에서 제공한 시각 한 개만 표시합니다.':'')
+ q.msg=(q.rows.length?'조회 결과 '+q.rows.length+'편 · '+new Date().toLocaleTimeString('ko-KR')+' 조회':(icn&&air&&data.total?'현재 페이지에 해당 항공사 편명이 없습니다.':'해당 조건의 등록된 운항편이 없습니다. 날짜와 노선, 운항표 등록 여부를 확인하세요.'))+(q.more?' 다음 결과가 있습니다.':'')+(icn?' 인천공항 '+(dep==='ICN'?'출발':'도착')+' 날짜·시각 기준이며, 반대편 공항 시각은 항공사에서 확인하세요.':q.rows.length&&q.mode==='int'?' 국제선은 공사에서 제공한 시각 한 개만 표시합니다.':'')
  }catch(e){if(alive()&&kacWeb){$('kacOptions').open=true;if(!kacCredential&&!kacProof())$('kacAccess').textContent='조회 인증을 확인하세요.'}
- if(alive())q.msg=e instanceof Error&&/^(공항공사|공공데이터|항공편|호출|브라우저|Supabase|연결이|운항정보|접근이|날짜|인증에)/.test(e.message)?e.message:'조회에 실패했습니다. 인증키와 네트워크를 확인하세요.'}
+ if(alive())q.msg=e instanceof Error&&/^(공항공사|공공데이터|항공편|호출|브라우저|Supabase|연결이|운항정보|접근이|날짜|인증에|인천공항)/.test(e.message)?e.message:'조회에 실패했습니다. 인증키와 네트워크를 확인하세요.'}
  finally{busy=false;if(alive()){controls.forEach(b=>b.disabled=false);goBtn.textContent='항공편 검색';draw()}}
  }
  goBtn.onclick=()=>lookupPage(false);more.onclick=()=>lookupPage(true);
@@ -2336,7 +2375,7 @@ async function openMap(el,pts,stops){
  })
  }catch{fail()}
 }
-// Chang's Tour 2.2.1 — the only client configuration is a project ref and a publishable key.
+// Chang's Tour 2.2.2 — the only client configuration is a project ref and a publishable key.
 const ctRef='jgmvxjftolojdpxzbgzk',ctKey='sb_publishable_5nwJBGbFtdFiAQODeUjB0Q_bhaPTS1f';
 const ctBucket='changs2_'+ctRef;
 let ctLinks={},ctPending='',ctApi,ctSession,ctRealtime=false,ctInvite='',ctAdminRoom='',ctWaitTimer,ctDirtyForm=false;
